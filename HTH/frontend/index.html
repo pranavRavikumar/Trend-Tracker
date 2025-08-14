@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrendTracker - Sentiment Analysis Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <canvas class="particles" id="particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a class="logo" href="#">
+                <span class="logo-icon">TT</span>
+                TrendTracker
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#home" id="nav-home">Home</a></li>
+                <li><a href="#analyze" id="nav-analyze">Analyze</a></li>
+                <li><a href="#trending" id="nav-trending">Trending</a></li>
+                <li><a href="#about" id="nav-about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <button class="back-btn" id="backBtn" style="display:none;">Back</button>
+    <div class="notification" id="notification"></div>
+
+    <main style="padding-top: 72px;">
+        <section class="home-page hero" id="home">
+            <div class="hero-content">
+                <h1>Understand brand perception in real-time</h1>
+                <p>Analyze conversations across platforms, extract trends, and act on insights. Built for teams who care about customer voice.</p>
+                <div style="margin-top: 2rem;">
+                    <button class="start-btn" id="startBtn">Start</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="analysis-page search-container" id="analyze" style="display:none;">
+            <div class="search-header">
+                <h1>Brand analysis</h1>
+                <p>Enter a brand to collect recent conversations and evaluate sentiment.</p>
+            </div>
+            <div class="search-panel">
+                <div class="search-bar">
+                    <input type="text" class="search-input" id="brandInput" placeholder="e.g., Tesla, Netflix, Nike" />
+                    <button class="search-btn" id="searchBtn" aria-label="Analyze">
+                        <span id="searchIcon">🔎</span>
+                        <span class="loading-spinner" id="loadingSpinner" style="display:none;"></span>
+                    </button>
+                </div>
+                <div class="quick-actions">
+                    <div class="action-card" data-brand="Tesla"><h3>Tesla</h3><p>EVs and autonomy</p></div>
+                    <div class="action-card" data-brand="Apple"><h3>Apple</h3><p>Devices and services</p></div>
+                    <div class="action-card" data-brand="Netflix"><h3>Netflix</h3><p>Streaming and content</p></div>
+                    <div class="action-card" data-brand="OpenAI"><h3>OpenAI</h3><p>AI and research</p></div>
+                </div>
+            </div>
+
+            <div class="results-dashboard" id="results" style="display:none;">
+                <div class="results-header">
+                    <h2>Results for <span class="brand-name" id="brandName"></span></h2>
+                    <p id="analysisMeta"></p>
+                </div>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>Sentiment</h3>
+                        <div class="sentiment-circle" id="sentimentCircle" data-score="0" style="--positive-angle: 0deg; --neutral-angle: 0deg;"></div>
+                        <div class="sentiment-breakdown">
+                            <div class="sentiment-item positive">
+                                <div class="value" id="posVal">0%</div>
+                                <div class="label">Positive</div>
+                            </div>
+                            <div class="sentiment-item neutral">
+                                <div class="value" id="neuVal">0%</div>
+                                <div class="label">Neutral</div>
+                            </div>
+                            <div class="sentiment-item negative">
+                                <div class="value" id="negVal">0%</div>
+                                <div class="label">Negative</div>
+                            </div>
+                        </div>
+                         <div class="bar-chart" id="sentimentBars">
+                             <div class="bar-row positive">
+                                 <div class="bar-label">Positive</div>
+                                 <div class="bar-track"><div class="bar-fill" id="barPos" style="width:0%"></div></div>
+                                 <div class="bar-value" id="barPosVal">0%</div>
+                             </div>
+                             <div class="bar-row neutral">
+                                 <div class="bar-label">Neutral</div>
+                                 <div class="bar-track"><div class="bar-fill" id="barNeu" style="width:0%"></div></div>
+                                 <div class="bar-value" id="barNeuVal">0%</div>
+                             </div>
+                             <div class="bar-row negative">
+                                 <div class="bar-label">Negative</div>
+                                 <div class="bar-track"><div class="bar-fill" id="barNeg" style="width:0%"></div></div>
+                                 <div class="bar-value" id="barNegVal">0%</div>
+                             </div>
+                         </div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Top Keywords</h3>
+                        <div class="keywords-container" id="keywords"></div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Summary</h3>
+                        <div class="summary-text" id="summaryText"></div>
+                    </div>
+                    <div class="result-card">
+                        <h3>Latest News</h3>
+                        <ul class="news-list" id="newsList"></ul>
+                    </div>
+                    <div class="result-card" style="grid-column: 1 / -1;">
+                        <h3>Recent Posts</h3>
+                        <div class="posts-list" id="postsList"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="analysis-page search-container" id="trending" style="display:none;">
+            <div class="search-header">
+                <h1>Trending Topics</h1>
+                <p>What the world is discussing right now.</p>
+            </div>
+            <div class="results-dashboard" id="trendingResults" style="display:block;">
+                <div class="results-grid" id="trendingGrid"></div>
+            </div>
+        </section>
+
+        <section class="analysis-page search-container" id="about" style="display:none;">
+            <div class="search-header">
+                <h1>About</h1>
+                <p>TrendTracker aggregates cross-platform chatter to estimate sentiment and surface insights.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+<!--
+  Frontend UI for TrendTracker. The backend must run on the same origin or set CORS.
+  Default endpoints used here:
+    - GET/POST /api/sentiment
+    - GET /api/trending
+-->
+</html>
+
+
